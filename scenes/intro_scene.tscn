@@ -1,0 +1,69 @@
+[gd_scene load_steps=7 format=3 uid="uid://dvmywph4nhd8e"]
+
+[ext_resource type="FontFile" uid="uid://crft7xjpq21ha" path="res://assets/fonts/PixelOperator8.ttf" id="1_4d6bu"]
+[ext_resource type="Script" uid="uid://bvhduly08n14m" path="res://scripts/intro_scene.gd" id="1_jtbwd"]
+[ext_resource type="Texture2D" uid="uid://cgppmxx0qhyc5" path="res://assets/sprites/Screenshot (114).png" id="2_gsw8x"]
+
+[sub_resource type="Theme" id="Theme_jtbwd"]
+default_font = ExtResource("1_4d6bu")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mfoif"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_jtbwd"]
+
+[node name="IntroScene" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_jtbwd")
+
+[node name="Background" type="Sprite2D" parent="."]
+modulate = Color(0.5370987, 0.5370987, 0.5370987, 1)
+position = Vector2(711.0001, 33)
+scale = Vector2(0.7312389, 0.6155843)
+texture = ExtResource("2_gsw8x")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 18.300001
+anchor_top = 3.025
+anchor_right = 18.300001
+anchor_bottom = 3.025
+offset_left = -328.00006
+offset_top = -214.0
+offset_right = 285.99994
+offset_bottom = -122.0
+theme_override_fonts/font = ExtResource("1_4d6bu")
+text = "“Long ago, your village was rich and full of life.
+But one night, a thief stole all the village’s gold.
+Now, the village is poor and empty.
+Your mission is to collect the lost coins ,
+ bring hope back to your people!”"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 685.0
+offset_top = 101.0
+offset_right = 760.0
+offset_bottom = 132.0
+theme = SubResource("Theme_jtbwd")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_mfoif")
+action_mode = 0
+text = "Start 
+"
+icon = SubResource("ViewportTexture_jtbwd")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(707, 35)
+zoom = Vector2(1.375, 1.375)
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
